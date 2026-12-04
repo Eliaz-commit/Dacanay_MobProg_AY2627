@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import '../constants.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/custom_info.dart';
-import '../widgets/media_image.dart';
 import '../widgets/post_card.dart';
 
 class ProfileScreen extends StatelessWidget {

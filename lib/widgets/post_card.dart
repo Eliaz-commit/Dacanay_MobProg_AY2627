@@ -3,8 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
 import 'custom_text.dart';
-import 'media_image.dart';
-import 'post_action_button.dart';
 
 class PostCard extends StatelessWidget {
   final String userName;
@@ -99,7 +97,7 @@ class PostCard extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: PostActionButton(
+                  child: _PostActionButton(
                     onPressed: () {
                       debugPrint('Liked');
                     },
@@ -108,14 +106,14 @@ class PostCard extends StatelessWidget {
                   ),
                 ),
                 Expanded(
-                  child: PostActionButton(
+                  child: _PostActionButton(
                     onPressed: () {},
                     icon: Icons.comment,
                     label: 'Comment',
                   ),
                 ),
                 Expanded(
-                  child: PostActionButton(
+                  child: _PostActionButton(
                     onPressed: () {},
                     icon: Icons.redo,
                     label: 'Share',
@@ -180,6 +178,87 @@ class PostCard extends StatelessWidget {
             fallbackLabel: initial,
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// Displays a bundled asset or network image, with a fallback for bad paths.
+class MediaImage extends StatelessWidget {
+  const MediaImage({
+    super.key,
+    this.source,
+    this.fit = BoxFit.cover,
+    this.fallbackIcon = Icons.image_outlined,
+    this.fallbackLabel,
+  });
+
+  final String? source;
+  final BoxFit fit;
+  final IconData fallbackIcon;
+  final String? fallbackLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    final value = source?.trim() ?? '';
+    final fallback = ColoredBox(
+      color: FB_TEXT_COLOR_WHITE,
+      child: Center(
+        child: fallbackLabel == null
+            ? Icon(fallbackIcon, color: FB_DARK_PRIMARY)
+            : Text(
+                fallbackLabel!,
+                style: const TextStyle(
+                  color: FB_DARK_PRIMARY,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+      ),
+    );
+
+    if (value.isEmpty) return fallback;
+
+    final image = value.startsWith('http://') || value.startsWith('https://')
+        ? Image.network(value, fit: fit, errorBuilder: (_, _, _) => fallback)
+        : Image.asset(value, fit: fit, errorBuilder: (_, _, _) => fallback);
+    return SizedBox.expand(child: image);
+  }
+}
+
+class _PostActionButton extends StatelessWidget {
+  const _PostActionButton({
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(
+        padding: EdgeInsets.symmetric(horizontal: 2.w),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, color: FB_DARK_PRIMARY, size: 20.sp),
+          SizedBox(width: 4.w),
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: CustomText(
+                text: label,
+                fontSize: 12.sp,
+                color: FB_DARK_PRIMARY,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

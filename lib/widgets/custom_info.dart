@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
 import 'custom_text.dart';
-import 'media_image.dart';
+import 'post_card.dart';
 
 class CustomInfo extends StatelessWidget {
   const CustomInfo({
