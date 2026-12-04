@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-// Prefixed because Flutter already has its own class called Notification.
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart';
 
 class NotificationScreen extends StatefulWidget {
   const NotificationScreen({super.key});
@@ -25,10 +24,15 @@ class _NotificationScreenState extends State<NotificationScreen> {
         itemCount: _notificationCount,
         itemBuilder: (context, index) {
           final number = index + 1;
-          return notif.Notification(
+          return CustomInfo(
             name: 'Test',
             post: 'Post $number',
             description: 'Description $number',
+            imageUrl: switch (index % 3) {
+              0 => 'assets/images/DONKEY.png',
+              1 => 'https://i.pravatar.cc/150?img=${index + 1}',
+              _ => '',
+            },
           );
         },
         separatorBuilder: (context, index) => const Divider(height: 1),

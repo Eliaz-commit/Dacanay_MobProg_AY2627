@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 import 'constants.dart';
-import '/screens/home_screen.dart';
-import '/screens/newsfeed_screen.dart';
+import 'screens/home_screen.dart';
 
 void main() => runApp(const Elibook());
 
@@ -23,10 +23,7 @@ class Elibook extends StatelessWidget {
             colorScheme: ColorScheme.fromSeed(seedColor: FB_PRIMARY),
           ),
           initialRoute: '/home',
-          routes: {
-            '/newsfeed': (context) => const NewsFeedScreen(),
-            '/home': (context) => const HomeScreen(),
-          },
+          routes: {'/home': (context) => const HomeScreen()},
         );
       },
     );

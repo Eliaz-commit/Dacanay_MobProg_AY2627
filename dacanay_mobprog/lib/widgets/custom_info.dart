@@ -3,18 +3,25 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
 import 'custom_text.dart';
+import 'media_image.dart';
 
-class Notification extends StatelessWidget {
-  const Notification({
+class CustomInfo extends StatelessWidget {
+  const CustomInfo({
     super.key,
     required this.name,
     required this.post,
     required this.description,
+    this.imageUrl,
+    this.icon,
+    this.postPrefix = 'Posted: ',
   });
 
   final String name;
   final String post;
   final String description;
+  final String? imageUrl;
+  final IconData? icon;
+  final String postPrefix;
 
   @override
   Widget build(BuildContext context) {
@@ -22,10 +29,20 @@ class Notification extends StatelessWidget {
       padding: EdgeInsets.all(ScreenUtil().setSp(15)),
       child: Row(
         children: [
-          Icon(
-            Icons.person,
-            size: ScreenUtil().setSp(50),
-            color: FB_DARK_PRIMARY,
+          SizedBox(
+            width: 50.w,
+            height: 50.w,
+            child: ClipOval(
+              child: imageUrl == null && icon != null
+                  ? Icon(icon, color: FB_DARK_PRIMARY)
+                  : MediaImage(
+                      source: imageUrl,
+                      fallbackIcon: icon ?? Icons.person,
+                      fallbackLabel: name.trim().isEmpty
+                          ? null
+                          : name.trim()[0].toUpperCase(),
+                    ),
+            ),
           ),
           SizedBox(width: ScreenUtil().setWidth(10)),
           // Expanded keeps long text from pushing the menu icon off screen.
@@ -40,7 +57,7 @@ class Notification extends StatelessWidget {
                   fontWeight: FontWeight.w800,
                 ),
                 CustomText(
-                  text: 'Posted: $post',
+                  text: '$postPrefix$post',
                   fontSize: ScreenUtil().setSp(13),
                   color: Colors.black,
                 ),

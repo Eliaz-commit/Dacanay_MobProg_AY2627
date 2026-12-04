@@ -5,6 +5,7 @@ import '../constants.dart';
 import '../widgets/custom_text.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -14,9 +15,6 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  // The Profile tab is only an icon for now and has no page.
-  static const int _profileTabIndex = 2;
-
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
@@ -31,6 +29,14 @@ class _HomeScreenState extends State<HomeScreen> {
     if (_selectedIndex == 1) {
       return CustomText(
         text: 'Notifications',
+        fontSize: 22.sp,
+        color: FB_DARK_PRIMARY,
+        fontWeight: FontWeight.bold,
+      );
+    }
+    if (_selectedIndex == 2) {
+      return CustomText(
+        text: 'Profile',
         fontSize: 22.sp,
         color: FB_DARK_PRIMARY,
         fontWeight: FontWeight.bold,
@@ -58,6 +64,7 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const [
           NewsFeedScreen(),
           NotificationScreen(),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
@@ -70,18 +77,12 @@ class _HomeScreenState extends State<HomeScreen> {
         showUnselectedLabels: false, //unselected item
         onTap: _onTappedBar,
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home),
-            label: 'Home',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.person),
-            label: 'Profile',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
         selectedItemColor: FB_PRIMARY,
         unselectedItemColor: Colors.grey,
@@ -91,9 +92,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _onTappedBar(int value) {
-    // Profile has no page yet, so tapping it does nothing.
-    if (value == _profileTabIndex) return;
-
     setState(() {
       _selectedIndex = value;
     });

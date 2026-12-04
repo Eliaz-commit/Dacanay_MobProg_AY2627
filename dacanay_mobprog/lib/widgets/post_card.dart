@@ -3,9 +3,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../constants.dart';
 import 'custom_text.dart';
+import 'media_image.dart';
 import 'post_action_button.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -13,7 +14,7 @@ class NewsFeedCard extends StatelessWidget {
   final String? imageUrl;
   final int numOfLikes;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -36,7 +37,7 @@ class NewsFeedCard extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                _avatar(20.r, 15.sp),
+                _avatar(20.r),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -88,24 +89,7 @@ class NewsFeedCard extends StatelessWidget {
                 borderRadius: BorderRadius.circular(8.r),
                 child: AspectRatio(
                   aspectRatio: 16 / 9,
-                  child: Image.network(
-                    imageUrl!,
-                    fit: BoxFit.cover,
-                    loadingBuilder: (context, child, loadingProgress) {
-                      if (loadingProgress == null) return child;
-
-                      return const Center(
-                        child: CircularProgressIndicator(),
-                      );
-                    },
-                    // If the photo cannot load, show Flutter's Placeholder box.
-                    errorBuilder: (context, error, stackTrace) {
-                      return const Placeholder(
-                        color: FB_SECONDARY,
-                        strokeWidth: 1.5,
-                      );
-                    },
-                  ),
+                  child: MediaImage(source: imageUrl),
                 ),
               ),
               SizedBox(height: ScreenUtil().setHeight(5)),
@@ -181,20 +165,20 @@ class NewsFeedCard extends StatelessWidget {
     );
   }
 
-  Widget _avatar(double radius, double fontSize) {
+  Widget _avatar(double radius) {
     final initial = userName.trim().isEmpty
         ? '?'
         : userName.trim()[0].toUpperCase();
     return CircleAvatar(
       radius: radius,
       backgroundColor: FB_LIGHT_PRIMARY,
-      foregroundImage: avatarUrl == null ? null : NetworkImage(avatarUrl!),
-      child: Text(
-        initial,
-        style: TextStyle(
-          color: FB_DARK_PRIMARY,
-          fontSize: fontSize,
-          fontWeight: FontWeight.bold,
+      child: ClipOval(
+        child: SizedBox.expand(
+          child: MediaImage(
+            source: avatarUrl,
+            fallbackIcon: Icons.person,
+            fallbackLabel: initial,
+          ),
         ),
       ),
     );

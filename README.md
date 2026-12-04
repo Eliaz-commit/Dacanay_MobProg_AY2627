@@ -37,3 +37,11 @@ For enhancement 4, I changed the app name to Elibook. It shows in the AppBar and
 For enhancement 5, I changed the color palette in constants.dart to forest green. The buttons, avatars, placeholder box, and the app theme now use these colors.
 
 One challenge was that the notification code from the activity imported a file called custom_font.dart, but my project uses custom_text.dart, so I fixed the import. Another problem was that the sample put the notifications inside a Column, which overflows when there are 20 items, so I changed it to a ListView so it can scroll. I also had to add the notifications page to the PageView, because before this the Notifications tab was highlighted but still showed the newsfeed.
+
+## Lab Activity 3: Discussion
+
+I added a Profile screen to the existing Home, Notifications, and Profile navigation. It shows my name, follower and following counts, and Posts, About, and Photos tabs. The Posts tab reuses the same PostCard widget as the newsfeed. I also renamed the old notification widget to CustomInfo and reused it for the About tab. A CustomButton widget keeps the Follow and Message buttons consistent, and provider manages the Follow button state.
+
+I made one MediaImage widget handle both bundled assets and online images. The newsfeed, notifications, profile posts, and photo grid can now use either source. When an image path is empty or an image cannot load, it shows a fallback instead of a broken image. The Photos tab uses GridView to arrange pictures in two columns.
+
+The main challenge was fitting a scrolling profile header and three scrollable tabs inside the app's existing navigation. I used NestedScrollView with a pinned tab bar so the header can scroll away while each tab keeps its own list or grid. I also added the local image to pubspec.yaml so Flutter can display it from the app bundle.

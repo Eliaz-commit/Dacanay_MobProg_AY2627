@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 /// The data for one post. The card is built from this, so adding a post
 /// only means adding one more entry to the list below.
@@ -11,6 +11,8 @@ class PostData {
     required this.numOfLikes,
     required this.date,
     this.hasPhoto = false,
+    this.avatarSource,
+    this.photoSource,
   });
 
   final String userName;
@@ -18,6 +20,8 @@ class PostData {
   final int numOfLikes;
   final String date;
   final bool hasPhoto;
+  final String? avatarSource;
+  final String? photoSource;
 }
 
 class NewsFeedScreen extends StatelessWidget {
@@ -29,6 +33,7 @@ class NewsFeedScreen extends StatelessWidget {
       postContent: 'How are yaaaaaaaaaaa',
       numOfLikes: 100,
       date: 'October 11',
+      avatarSource: 'assets/images/DONKEY.png',
     ),
     PostData(
       userName: 'Alonzo Torres',
@@ -43,6 +48,7 @@ class NewsFeedScreen extends StatelessWidget {
       numOfLikes: 58,
       date: 'October 20',
       hasPhoto: true,
+      photoSource: 'assets/images/DONKEY.png',
     ),
     PostData(
       userName: 'Carlo Villanueva',
@@ -89,6 +95,7 @@ class NewsFeedScreen extends StatelessWidget {
       postContent: 'Good morning, Elibook!',
       numOfLikes: 7,
       date: 'November 26',
+      avatarSource: '',
     ),
   ];
 
@@ -99,14 +106,16 @@ class NewsFeedScreen extends StatelessWidget {
       itemCount: posts.length,
       itemBuilder: (context, index) {
         final post = posts[index];
-        return NewsFeedCard(
+        return PostCard(
           userName: post.userName,
           postContent: post.postContent,
           numOfLikes: post.numOfLikes,
           date: post.date,
-          avatarUrl: 'https://i.pravatar.cc/150?img=${index + 1}',
+          avatarUrl:
+              post.avatarSource ?? 'https://i.pravatar.cc/150?img=${index + 1}',
           imageUrl: post.hasPhoto
-              ? 'https://picsum.photos/seed/elibook$index/800/450'
+              ? post.photoSource ??
+                    'https://picsum.photos/seed/elibook$index/800/450'
               : null,
         );
       },
