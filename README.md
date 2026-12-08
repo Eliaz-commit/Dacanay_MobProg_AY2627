@@ -40,8 +40,8 @@ One challenge was that the notification code from the activity imported a file c
 
 ## Lab Activity 3: Discussion
 
-I added a Profile screen to the existing Home, Notifications, and Profile navigation. It shows my name, follower and following counts, and Posts, About, and Photos tabs. The Posts tab reuses the same PostCard widget as the newsfeed. I also renamed the old notification widget to CustomInfo and reused it for the About tab. A CustomButton widget keeps the Follow and Message buttons consistent, and provider manages the Follow button state.
+In this activity, I added the Profile screen. It shows my name, followers, following, and the Posts, About, and Photos tabs. I used the same PostCard from the newsfeed for my profile posts so I do not need to repeat the code. I also renamed the old notification widget to CustomInfo and used it again in the About tab. For the Follow and Message buttons, I used CustomButton. The Follow button uses provider to change between Follow and Following.
 
-I made one MediaImage widget handle both bundled assets and online images. The newsfeed, notifications, profile posts, and photo grid can now use either source. When an image path is empty or an image cannot load, it shows a fallback instead of a broken image. The Photos tab uses GridView to arrange pictures in two columns.
+For the pictures, I used MediaImage so it can show pictures from the assets folder or from an online link. I used it in the newsfeed, notifications, and profile. If the picture is empty or cannot load, it shows a letter or icon instead. I also used GridView for the Photos tab so the pictures are in two columns.
 
-The main challenge was fitting a scrolling profile header and three scrollable tabs inside the app's existing navigation. I used NestedScrollView with a pinned tab bar so the header can scroll away while each tab keeps its own list or grid. I also added the local image to pubspec.yaml so Flutter can display it from the app bundle.
+One challenge for me was how to make the profile header and the tabs scroll properly. I used NestedScrollView so the header can scroll up and the tab bar stays on top. Each tab also has its own list or grid. I added the local picture in pubspec.yaml so the app can find and show it.
