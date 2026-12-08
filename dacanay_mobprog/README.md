@@ -22,4 +22,4 @@ In this activity, I added the Profile screen. It shows my name, followers, follo
 
 For the pictures, I used MediaImage so it can show pictures from the assets folder or from an online link. I used it in the newsfeed, notifications, and profile. If the picture is empty or cannot load, it shows a letter or icon instead. I also used GridView for the Photos tab so the pictures are in two columns.
 
-One challenge for me was how to make the profile header and the tabs scroll properly. I used NestedScrollView so the header can scroll up and the tab bar stays on top. Each tab also has its own list or grid. I added the local picture in pubspec.yaml so the app can find and show it.
+One challenge for me was how to make the profile header and the tabs scroll properly. I used NestedScrollView so the header can scroll up and the tab bar stays on top. Each tab also has its own list or grid.
