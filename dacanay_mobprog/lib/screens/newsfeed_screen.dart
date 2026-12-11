@@ -30,21 +30,23 @@ class NewsFeedScreen extends StatelessWidget {
   static const List<PostData> posts = [
     PostData(
       userName: 'Rosalyn Rhiana',
-      postContent: 'How are yaaaaaaaaaaa',
+      postContent: 'Mentally on sem break. Physically in the attendance sheet.',
       numOfLikes: 100,
       date: 'October 11',
       avatarSource: 'assets/images/DONKEY.png',
     ),
     PostData(
       userName: 'Alonzo Torres',
-      postContent: 'Haaaaai',
+      postContent: 'Me sneaking into class like hindi ako 30 minutes late.',
       numOfLikes: 200,
       date: 'October 15',
       hasPhoto: true,
+      photoSource: 'assets/images/spongebob_huss.png',
     ),
     PostData(
       userName: 'Bea Mendoza',
-      postContent: 'First week of the semester done!',
+      postContent:
+          'Me pretending I understand while the prof adds another widget.',
       numOfLikes: 58,
       date: 'October 20',
       hasPhoto: true,
@@ -52,47 +54,54 @@ class NewsFeedScreen extends StatelessWidget {
     ),
     PostData(
       userName: 'Carlo Villanueva',
-      postContent: 'Anyone up for basketball later?',
+      postContent: 'Nag-open lang ng VS Code. Kailangan ko na agad ng break.',
       numOfLikes: 12,
       date: 'October 24',
     ),
     PostData(
       userName: 'Denise Ramos',
-      postContent: 'Sunset at the bay today',
+      postContent: '99% done na raw. Yung 1%? The entire project.',
       numOfLikes: 341,
       date: 'October 29',
       hasPhoto: true,
+      photoSource: 'assets/images/almost.png',
     ),
     PostData(
       userName: 'Enzo Garcia',
-      postContent: 'Finally finished my Flutter lab activity.',
+      postContent:
+          'Me hearing may quiz... then remembering absent din si prof.',
       numOfLikes: 77,
       date: 'November 3',
       hasPhoto: true,
+      photoSource: 'assets/images/reaction_pair.png',
     ),
     PostData(
       userName: 'Faith Navarro',
-      postContent: 'Coffee first, then thesis.',
+      postContent:
+          'Coffee is my state management. Without it, everything crashes.',
       numOfLikes: 25,
       date: 'November 8',
     ),
     PostData(
       userName: 'Gabriel Santos',
-      postContent: 'Road trip with the barkada',
+      postContent: 'Me after submitting at 11:59 PM: peace be with my grades.',
       numOfLikes: 156,
       date: 'November 14',
       hasPhoto: true,
+      photoSource: 'assets/images/peace.png',
     ),
     PostData(
       userName: 'Hannah Cruz',
-      postContent: 'Who else is excited for Christmas break?',
+      postContent:
+          'When the group leader says we present today. I AM the group leader.',
       numOfLikes: 89,
       date: 'November 20',
       hasPhoto: true,
+      photoSource: 'assets/images/shocked.png',
     ),
     PostData(
       userName: 'Ivan Reyes',
-      postContent: 'Good morning, Elibook!',
+      postContent: 'Good morning sa lahat, except sa missing semicolon.',
       numOfLikes: 7,
       date: 'November 26',
       avatarSource: '',

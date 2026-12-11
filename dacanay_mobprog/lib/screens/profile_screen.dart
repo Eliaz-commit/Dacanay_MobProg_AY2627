@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../constants.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/custom_info.dart';
+import '../widgets/media_image.dart';
 import '../widgets/post_card.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -12,6 +13,12 @@ class ProfileScreen extends StatelessWidget {
   static const _name = 'Elijah Ashby Dacanay';
   static const _photos = [
     'assets/images/DONKEY.png',
+    'assets/images/spongebob_huss.png',
+    'assets/images/almost.png',
+    'assets/images/reaction_pair.png',
+    'assets/images/peace.png',
+    'assets/images/shocked.png',
+    'assets/images/face_filter.png',
     'https://picsum.photos/seed/elibook-photo-1/500/500',
     'https://picsum.photos/seed/elibook-photo-2/500/500',
     'https://picsum.photos/seed/elibook-photo-3/500/500',
@@ -50,32 +57,31 @@ class ProfileScreen extends StatelessWidget {
                   PostCard(
                     userName: _name,
                     postContent:
-                        'Working on my Flutter profile screen for Elibook.',
+                        'My code works. Please nobody breathe near the laptop.',
                     numOfLikes: 24,
                     date: 'December 4',
                   ),
                   PostCard(
                     userName: _name,
-                    postContent:
-                        'Trying a local image in a reusable post card.',
+                    postContent: 'Brain: 47 tabs open. Face: this donkey.',
                     numOfLikes: 18,
                     date: 'December 3',
                     imageUrl: 'assets/images/DONKEY.png',
                   ),
                   PostCard(
                     userName: _name,
-                    postContent: 'A photo from the Elibook gallery.',
+                    postContent: 'Camera on by accident. Now the whole class knows my final form.',
                     numOfLikes: 12,
                     date: 'December 2',
-                    imageUrl:
-                        'https://picsum.photos/seed/elibook-profile/800/450',
+                    imageUrl: 'assets/images/face_filter.png',
                   ),
                 ],
               ),
               ListView(
                 padding: EdgeInsets.zero,
                 children: const [
-                  CustomInfo(
+                  CustomInformation(
+                    atProfile: true,
                     name: 'Studies',
                     post: 'INF241 Mobile Programming',
                     postPrefix: '',
@@ -83,7 +89,8 @@ class ProfileScreen extends StatelessWidget {
                     icon: Icons.school_outlined,
                   ),
                   Divider(height: 1),
-                  CustomInfo(
+                  CustomInformation(
+                    atProfile: true,
                     name: 'Project',
                     post: 'Elibook',
                     postPrefix: '',

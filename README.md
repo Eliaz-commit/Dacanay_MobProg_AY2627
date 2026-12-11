@@ -45,3 +45,15 @@ I added a Profile screen to the existing Home, Notifications, and Profile naviga
 I made one MediaImage widget handle both bundled assets and online images. The newsfeed, notifications, profile posts, and photo grid can now use either source. When an image path is empty or an image cannot load, it shows a fallback instead of a broken image. The Photos tab uses GridView to arrange pictures in two columns.
 
 The main challenge was fitting a scrolling profile header and three scrollable tabs inside the app's existing navigation. I used NestedScrollView with a pinned tab bar so the header can scroll away while each tab keeps its own list or grid. I also added the local image to pubspec.yaml so Flutter can display it from the app bundle.
+
+## Lab Activity 4A: Discussion
+
+I added a DetailScreen to show the selected post's author, date, content, photo, and number of likes. Posts in the newsfeed and Profile tab now open this screen when tapped. Posts without a photo still show their content without leaving an empty image area.
+
+For enhancement 1, I made PostCard clickable using a named route. Navigator.pushNamed opens the registered /detail route and passes the selected post through DetailScreenArguments. The route uses the named constructor DetailScreen.fromArguments to receive that data. Notifications use an unnamed route with Navigator.push and MaterialPageRoute, which creates the screen directly through its unnamed constructor, DetailScreen. This let me use both kinds of routes and both named and unnamed constructors in the same app.
+
+For enhancement 2, I renamed the reusable widget to CustomInformation and updated its uses in Notifications and the Profile About tab. Notifications show a profile image when one is available and a person icon when the image is missing or cannot load. I also added the notification date and passed the selected notification's content, images, and number of likes to the detail screen. The About entries stay informational and do not open a post.
+
+For enhancement 3, I made the Like button toggle using setState. The first click adds my like, and the next click removes it, so repeated clicks switch between the original count and one extra like. The filled thumb and highlighted button show when a post is liked. This works on both PostCard and DetailScreen. Posts pass their current liked state to the detail screen, and a callback keeps the card updated when I go back. Notification details also support the toggle. Likes are kept in the current screen state and are not saved after restarting the app or rebuilding a discarded card or notification detail screen.
+
+I reused MediaImage for the detail screen so local images and online photos use the same fallback handling as the rest of the app. I moved it into its own widget file so the post card, notifications, profile, and detail screen can share it without depending on PostCard for image display. Comment and Share remain placeholders, as in the activity's initial code.

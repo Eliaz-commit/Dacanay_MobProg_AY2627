@@ -24,10 +24,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
         itemCount: _notificationCount,
         itemBuilder: (context, index) {
           final number = index + 1;
-          return CustomInfo(
+          return CustomInformation(
             name: 'Test',
             post: 'Post $number',
             description: 'Description $number',
+            date: 'December $number',
+            numOfLikes: number * 10,
+            postImageUrl: index.isEven ? 'assets/images/DONKEY.png' : null,
             imageUrl: switch (index % 3) {
               0 => 'assets/images/DONKEY.png',
               1 => 'https://i.pravatar.cc/150?img=${index + 1}',
